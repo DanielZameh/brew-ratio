@@ -212,14 +212,14 @@ footer{
   <header>
     <div class="eyebrow">pour over calculator</div>
     <h1>brew ratio</h1>
-    <p class="sub">set your dose and let the ratio drive the water, or set both directly. built around a four minute pour that most V60 style brews land in.</p>
+    <p class="sub">set your dose, pick a strength and the ratio works out the water. built around a four minute pour that most V60 style brews land in.</p>
   </header>
 
   <div class="layout">
     <div class="panel">
       <div class="method-tabs">
-        <button class="method-tab active" data-strength="strong">strong 1:14</button>
-        <button class="method-tab" data-strength="balanced">balanced 1:16</button>
+        <button class="method-tab" data-strength="strong">strong 1:14</button>
+        <button class="method-tab active" data-strength="balanced">balanced 1:16</button>
         <button class="method-tab" data-strength="light">light 1:18</button>
       </div>
 
@@ -341,6 +341,7 @@ startBtn.addEventListener('click', () => {
     running = false;
     startBtn.textContent = 'resume';
   } else {
+    if(remaining <= 0){ remaining = totalSeconds; render(); }
     running = true;
     startBtn.textContent = 'pause';
     intervalId = setInterval(tick, 1000);
